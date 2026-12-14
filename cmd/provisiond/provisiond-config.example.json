@@ -1,0 +1,21 @@
+{
+  "listen": ":8088",
+  "frpServerAddr": "CHANGE_ME_VPS_PUBLIC_IP",
+  "frpServerPort": 7000,
+  "frpToken": "CHANGE_ME_same_as_frps_auth_token",
+  "portStart": 16000,
+  "portEnd": 16999,
+  "requireLicense": false,
+  "licensesFile": "licenses.json",
+  "proxyCodeSealPubKey": "",
+  "leasesFile": "leases.json",
+  "reservedPorts": [],
+  "leaseSoftTTLDays": 30,
+  "leaseHardTTLDays": 180,
+  "pluginListen": "127.0.0.1:8089",
+  "pluginMode": "audit",
+  "legacyQuarantineDays": 30,
+  "legacyQuarantineSeedPorts": [],
+  "legacyReservePorts": -1,
+  "rateLimit": {"perIPPerMinute": 60, "newLeasesPerIPPerHour": 10, "newLeasesPerHour": 60}
+}

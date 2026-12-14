@@ -1,0 +1,5 @@
+{
+  "WXBOT-AAAA-1111": { "expiresAt": 0 },
+  "WXBOT-BBBB-2222": { "expiresAt": 0 },
+  "WXBOT-CCCC-3333": { "expiresAt": 1788000000, "port": 16050 }
+}

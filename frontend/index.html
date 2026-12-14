@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>wxbot 本地代理</title>
+    <link rel="stylesheet" href="./src/style.css"/>
+</head>
+<body>
+<div class="app">
+    <div class="card">
+        <header>
+            <img class="logo" src="logo.png" alt="wxbot"/>
+            <div class="titles">
+                <h1>wxbot 本地代理</h1>
+                <p class="sub">用本机网络登录 · 规避异地风控</p>
+            </div>
+        </header>
+
+        <div id="update" class="update hidden" aria-live="polite">
+            <div class="update-body">
+                <div id="update-title" class="update-title"></div>
+                <div id="update-notes" class="update-notes hidden" tabindex="0"></div>
+                <div class="update-how">下载后先退出本软件，再打开新版；登录代码不变，不用重新粘贴。<span id="update-site"></span></div>
+            </div>
+            <div class="update-actions">
+                <button id="update-open" class="update-btn">下载新版</button>
+                <button id="update-later" class="link">稍后</button>
+            </div>
+        </div>
+
+        <div class="status-wrap">
+            <div class="status" id="status">
+                <span id="dot" class="dot"></span>
+                <span id="status-text">检查中…</span>
+            </div>
+            <p id="retry" class="retry hidden"></p>
+        </div>
+
+        <button id="btn" class="primary" disabled>
+            <span class="btn-icon" id="btn-icon"></span>
+            <span class="btn-text">启动代理</span>
+        </button>
+
+        <div id="code-box" class="code-box hidden">
+            <div class="code-head">
+                <label>登录代码</label>
+                <button id="copy" class="copy">复制</button>
+            </div>
+            <textarea id="code" readonly rows="4" spellcheck="false"></textarea>
+            <p id="code-note" class="code-note hidden"></p>
+            <p class="tip">粘贴到 wxbot「获取二维码」处即可</p>
+        </div>
+
+        <p id="hint" class="hint"></p>
+        <p id="notice" class="notice hidden"></p>
+
+        <footer>
+            <button id="diag" class="link">复制诊断信息</button>
+            <span id="meta" class="meta"></span>
+        </footer>
+    </div>
+</div>
+<script src="./src/main.js" type="module"></script>
+</body>
+</html>

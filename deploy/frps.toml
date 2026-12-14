@@ -1,0 +1,33 @@
+# VPS 上的 frps 服务端配置（frp v0.5x/0.6x）。
+# 安装：从 https://github.com/fatedier/frp/releases 下载对应平台的 frp，解压后：
+#   ./frps -c ./frps.toml
+# 建议用 systemd 守护，开机自启（见 README）。
+
+bindPort = 7000
+
+auth.method = "token"
+auth.token = "CHANGE_ME_same_as_frps_auth_token"
+
+# 只允许客户端开这些对外端口（SOCKS5 出口），收敛攻击面。必须与 provisiond 的 portStart/portEnd 一致,
+# 将池内被其他服务占用的端口排除，同时在 provisiond 的 reservedPorts 中保留这些端口。
+# 必须是表数组写法; "16000-16999" 这种字符串写法 frps verify 不过。
+allowPorts = [
+  { start = 16000, end = 16999 },
+]
+
+# 可选：frps 自带的网页面板，方便看隧道是否在线。
+webServer.addr = "127.0.0.1"   # 只给本机看 (ssh -L 转发); 别暴露公网
+webServer.port = 7500
+webServer.user = "admin"
+webServer.password = "换个密码"
+
+# 推荐：端口归属插件 —— 粘性租约的端口只允许带对 leaseToken 的客户端注册，防客户离线时被抢注。
+# 由同机 provisiond 提供(pluginListen，默认只听 127.0.0.1:8089; pluginMode 默认 audit = 只记日志一律放行)。
+# 注意：插件不可达时 frps 会拒绝所有【新】注册(已在线的不受影响，frpc 30s 后自动重试)；
+# 先确认 provisiond 插件口可用, 再把这段和上面的 allowPorts【同一次】加上并重启 frps。
+# 这段放在文件最后 (所有顶层键之后)。详见 cmd/provisiond/README.md。
+# [[httpPlugins]]
+# name = "wxbot-lease"
+# addr = "127.0.0.1:8089"
+# path = "/frps/handler"
+# ops = ["NewProxy"]
